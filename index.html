@@ -5,82 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>중국 여행 리스트</title>
 <style>
-:root{--red:#d62828;--bg:#faf6f0;--card:#fff;--ink:#222;--mute:#777;--ok:#2a9d5c}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans SC",sans-serif;background:var(--bg);color:var(--ink)}
-svg.i{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-header{background:var(--red);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5}
-header h1{margin:0 0 6px;font-size:20px;display:flex;align-items:center;gap:8px}
-header h1 svg{width:28px;height:28px}
-.stats{font-size:13px;opacity:.95}
-.tabs,.subs{display:flex;gap:8px;padding:12px 16px 0;max-width:1000px;margin:auto;overflow-x:auto;align-items:center}
-.subs{padding-top:8px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;max-width:1000px;margin:auto}
-.bar input,.bar select,.subs input{padding:8px 10px;border:1px solid #ddd;border-radius:8px;font-size:14px}
-.bar input{flex:1;min-width:140px}
-.subs input{width:120px}
-button{cursor:pointer;border:0;border-radius:8px;padding:8px 14px;font-size:14px;background:var(--red);color:#fff;display:inline-flex;align-items:center;gap:5px;justify-content:center}
-button.ghost{background:#eee;color:var(--ink)}
-button.small{padding:5px 10px;font-size:12px}
-.tab{background:#eee;color:var(--ink);white-space:nowrap}
-.tab.on{background:var(--red);color:#fff}
-.chip{background:#fff;color:var(--ink);border:1px solid #ddd;white-space:nowrap;padding:5px 10px;font-size:13px}
-.chip.on{background:#333;color:#fff;border-color:#333}
-.chip .x{opacity:.6;margin-left:2px;display:inline-flex}
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+:root{--paper:#f6f7f9;--ink:#12182b;--mute:#6b7287;--line:#dde0e8;--blue:#1d3a9e;--seal:#c8102e;--white:#fff}
+*{box-sizing:border-box;font-family:"Pretendard Variable",Pretendard,-apple-system,"Noto Sans KR","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-0.02em}
+body{margin:0;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%}
+svg.i{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px}
+header h1{margin:0;font-size:30px;font-weight:800;display:flex;align-items:center;gap:10px;color:var(--blue)}
+header h1 svg{width:32px;height:32px}
+.stats{margin-top:10px;font-size:14px;color:var(--mute);font-weight:500}
+.progress{height:3px;background:var(--line);margin-top:8px;border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--blue);width:0;transition:width .4s}
+.tabs{display:flex;gap:22px;margin-top:22px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{background:none;color:var(--mute);border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 0;font-size:16px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;margin-bottom:-1px}
+.tab sup{font-size:12px;font-weight:600;color:var(--mute);vertical-align:baseline;position:relative;top:-.35em}
+.tab.on{color:var(--ink);border-bottom-color:var(--blue)}
+.tab.on sup{color:var(--blue)}
+.subs{display:flex;gap:6px;padding:14px 0 2px;overflow-x:auto;align-items:center}
+.chip{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .x{display:inline-flex;opacity:.55;margin-left:2px}
 .chip .x:hover{opacity:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding:0 16px 90px;max-width:1000px;margin:auto}
-.card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002;display:flex;flex-direction:column}
-.card.bought{opacity:.6}
-.card.bought h3{text-decoration:line-through}
-.img{aspect-ratio:4/3;background:#eee center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#c8c8c8}
-.img svg{width:56px;height:56px;stroke-width:1.2}
-.body{padding:12px;display:flex;flex-direction:column;gap:5px;flex:1}
-.body h3{margin:0;font-size:16px}
-.cn{font-size:18px;font-weight:600;letter-spacing:.5px}
-.badge{font-size:12px;color:var(--red)}
-.price{color:var(--red);font-weight:700}
-.row{font-size:13px;color:var(--mute);white-space:pre-wrap}
+.subs input{width:110px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;background:#fff}
+.bar{display:flex;gap:8px;padding:16px 0 4px;flex-wrap:wrap}
+.bar input,.bar select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+#q{flex:1 1 100%}
+.bar .ghost{flex:1}
+button{cursor:pointer;border:0;font-size:14px;color:inherit;background:none}
+button.ghost{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff;font-weight:500}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.grid{padding:0 0 110px}
+.item{position:relative;padding:22px 0;border-bottom:1px solid var(--line)}
+.top{display:flex;gap:16px;align-items:flex-start;position:relative}
+.img{width:104px;height:104px;flex:none;border-radius:6px;background:#e7e9ef center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#aab0c2}
+.img svg{width:40px;height:40px;stroke-width:1.2}
+.head{flex:1;min-width:0}
+.badge{font-size:13px;color:var(--blue);font-weight:600;display:flex;gap:5px;align-items:center}
+.cn{margin:4px 0 0;font-size:24px;font-weight:800;line-height:1.25;word-break:keep-all}
+.kr{margin:2px 0 0;font-size:15px;font-weight:500;color:var(--mute)}
+.price{margin-top:6px;font-weight:700;font-size:16px}
+.item.bought .img{filter:grayscale(1);opacity:.55}
+.item.bought .cn,.item.bought .kr{color:var(--mute)}
+.seal{position:absolute;right:0;top:-2px;transform:rotate(-9deg);border:2.5px solid var(--seal);color:var(--seal);font-weight:800;font-size:15px;padding:3px 9px;border-radius:4px;background:#fff9;animation:stamp .25s ease-out}
+@keyframes stamp{from{transform:rotate(-9deg) scale(1.6);opacity:0}}
+.addr{margin-top:14px;border-left:3px solid var(--blue);padding:2px 0 2px 12px}
+.addr .at{display:flex;gap:6px;font-size:16px;font-weight:500;word-break:break-word}
+.addr .at svg{margin-top:4px;color:var(--blue)}
+.maps{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap}
+.maps a,.maps button{font-size:13px;font-weight:600;color:var(--blue);text-decoration:none;display:inline-flex;gap:4px;align-items:center;padding:0}
+.row{margin:10px 0 0;font-size:14px;color:#3d445a;white-space:pre-wrap;display:flex;gap:7px}
+.row svg{margin-top:3px;color:var(--mute)}
 .row b{color:var(--ink)}
-.addr{background:#f6f1ea;border-radius:8px;padding:8px;font-size:14px;color:var(--ink);word-break:break-word}
-.maps{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.maps a,.maps button{font-size:12px;padding:4px 8px;border-radius:6px;background:#fff;border:1px solid #ddd;color:var(--ink);text-decoration:none;display:inline-flex;gap:4px;align-items:center;cursor:pointer}
-.lnk{font-size:13px;color:#1a73e8;text-decoration:none;word-break:break-all}
+.lnk{display:inline-flex;gap:6px;align-items:center;margin:10px 14px 0 0;font-size:13px;color:var(--blue);font-weight:500;text-decoration:none;word-break:break-all}
 .lnk:hover{text-decoration:underline}
-.acts{display:flex;gap:6px;padding:0 12px 12px}
-.acts .buy{flex:1;background:var(--ok)}
-.card.bought .acts .buy{background:#999}
-.empty{text-align:center;color:var(--mute);padding:50px 16px;grid-column:1/-1}
-.fab{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;padding:0;box-shadow:0 3px 10px #0004}
-.fab svg{width:28px;height:28px;stroke-width:2.4}
-dialog{border:0;border-radius:14px;padding:18px;width:min(460px,94vw);max-height:92vh}
-dialog::backdrop{background:#0006}
-dialog label{display:block;font-size:13px;margin:10px 0 3px;color:var(--mute)}
-dialog input,dialog textarea,dialog select{width:100%;padding:8px;border:1px solid #ddd;border-radius:8px;font:inherit}
-.preview{width:100%;aspect-ratio:4/3;background:#eee center/cover no-repeat;border-radius:8px;margin-top:6px}
-.dlgacts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.acts{display:flex;gap:16px;align-items:center;margin-top:16px}
+.acts .buy{border:1.5px solid var(--blue);color:var(--blue);border-radius:8px;padding:7px 14px;font-weight:700;font-size:14px}
+.item.bought .acts .buy{border-color:var(--line);color:var(--mute)}
+.acts .txt{color:var(--mute);font-size:13px;padding:4px 0}
+.acts .txt:hover{color:var(--ink)}
+.empty{padding:60px 0;color:var(--mute);font-size:15px}
+.fab{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:18px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px #1d3a9e55}
+.fab svg{width:26px;height:26px;stroke-width:2.2}
+dialog{border:0;border-radius:16px;padding:22px;width:min(480px,94vw);max-height:92vh;color:var(--ink)}
+dialog::backdrop{background:#12182b88}
+dialog h2{font-size:20px;font-weight:800}
+dialog label{display:block;font-size:13px;font-weight:600;margin:14px 0 4px;color:var(--mute)}
+dialog input,dialog textarea,dialog select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff}
+.preview{width:100%;aspect-ratio:4/3;background:#e7e9ef center/cover no-repeat;border-radius:8px;margin-top:8px}
+.dlgacts{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+.dlgacts button{padding:10px 18px;border-radius:8px;font-weight:700}
+.dlgacts button[type=submit]{background:var(--blue);color:#fff}
 .hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){.cn{font-size:21px}.img{width:88px;height:88px}}
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
   <h1><span id="logo"></span>중국 여행 리스트</h1>
   <div class="stats" id="stats"></div>
+  <div class="progress"><i id="bar"></i></div>
 </header>
-<div class="tabs" id="tabs"></div>
+<nav class="tabs" id="tabs"></nav>
 <div class="subs hide" id="subs"></div>
 <div class="bar">
-  <input id="q" placeholder="검색 (이름, 중국 이름, 주소, 특징...)">
+  <input id="q" type="text" placeholder="이름, 중국 이름, 주소 검색">
   <select id="filter">
     <option value="all">전체</option>
     <option value="todo">아직 안 함</option>
-    <option value="done">완료</option>
+    <option value="done">끝냄</option>
   </select>
   <button class="ghost" id="exp">내보내기</button>
   <button class="ghost" id="imp">가져오기</button>
   <input type="file" id="impf" accept="application/json" hidden>
 </div>
-<div class="grid" id="grid"></div>
-<button class="fab" id="add" title="추가"></button>
+<main class="grid" id="grid"></main>
+</div>
+<button class="fab" id="add" title="추가" aria-label="추가"></button>
 
 <dialog id="dlg">
   <form method="dialog" id="form">
@@ -142,7 +165,7 @@ function linkList(t){return String(t||'').split(/\s+/).filter(Boolean).map(u=>/^
 function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}}
 const enc=encodeURIComponent;
 
-$('logo').innerHTML=`<svg viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round">${ICONS.lantern}</svg>`;
+$('logo').innerHTML=`<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round">${ICONS.lantern}</svg>`;
 $('add').innerHTML=ic('plus');
 
 function render(){
@@ -154,44 +177,48 @@ function render(){
     if(f!=='all'&&(f==='done')!==!!i.done)return false;
     return !q||[i.name,i.cname,i.addr,i.desc,i.feat,i.price,i.place,i.links].join(' ').toLowerCase().includes(q);
   });
-  $('tabs').innerHTML=['전체',...CATS].map(c=>`<button class="tab ${c===curCat?'on':''}" data-cat="${c}">${CICON[c]?ic(CICON[c]):''}${c} ${c==='전체'?items.length:items.filter(i=>catOf(i)===c).length}</button>`).join('');
+  $('tabs').innerHTML=['전체',...CATS].map(c=>`<button class="tab ${c===curCat?'on':''}" data-cat="${c}">${CICON[c]?ic(CICON[c]):''}${c}<sup>${c==='전체'?items.length:items.filter(i=>catOf(i)===c).length}</sup></button>`).join('');
   const sb=$('subs');
   sb.classList.toggle('hide',curCat!=='기념품');
   if(curCat==='기념품'){
     const souv=items.filter(i=>catOf(i)==='기념품');
     sb.innerHTML=['전체',...subs].map((s,k)=>`<button class="chip ${s===curSub?'on':''}" data-sub="${esc(s)}">${esc(s)} ${s==='전체'?souv.length:souv.filter(i=>subOf(i)===s).length}${s!=='전체'&&s!=='기타'?`<span class="x" data-delsub="${k-1}">${ic('x')}</span>`:''}</button>`).join('')
-      +`<input id="newsub" placeholder="새 분류 이름"><button class="small ghost" id="addsub">${ic('plus')}분류 추가</button>`;
+      +`<input id="newsub" placeholder="새 분류 이름"><button class="chip" id="addsub">${ic('plus')}추가</button>`;
     $('addsub').onclick=addSub;
     $('newsub').onkeydown=e=>{if(e.key==='Enter')addSub()};
   }
   const d=items.filter(i=>i.done).length;
-  $('stats').textContent=`전체 ${items.length}개 · 완료 ${d}개 · 남은 것 ${items.length-d}개`;
+  $('stats').textContent=items.length?`${items.length}개 중 ${d}개 끝냄`:'아직 담은 게 없어요';
+  $('bar').style.width=items.length?(d/items.length*100)+'%':'0';
   $('grid').innerHTML=list.length?list.map(i=>{
     const c=catOf(i), addr=i.addr||'';
-    return `<div class="card ${i.done?'bought':''}">
-      <div class="img" style="${i.photo?`background-image:url(${i.photo})`:''}">${i.photo?'':ic(CICON[c])}</div>
-      <div class="body">
-        <div class="badge">${ic(CICON[c])} ${c}${c==='기념품'?' · '+esc(subOf(i)):''}</div>
-        <h3>${i.done?ic('check')+' ':''}${esc(i.name)}</h3>
-        ${i.cname?`<div class="cn" lang="zh">${esc(i.cname)}</div>`:''}
-        ${i.price?`<div class="price">${esc(i.price)}</div>`:''}
-        ${addr?`<div class="addr">${ic('pin')} <span lang="zh">${esc(addr)}</span>
-          <div class="maps">
-            <a href="https://www.google.com/maps/search/?api=1&query=${enc(addr)}" target="_blank" rel="noopener noreferrer">${ic('map')}구글</a>
-            <a href="https://ditu.amap.com/search?query=${enc(addr)}" target="_blank" rel="noopener noreferrer">${ic('map')}가오더</a>
-            <a href="https://map.baidu.com/search/${enc(addr)}" target="_blank" rel="noopener noreferrer">${ic('map')}바이두</a>
-            <button type="button" data-copy="${i.id}">${ic('copy')}복사</button>
-          </div></div>`:''}
-        ${i.place?`<div class="row">${ic('pin')} <b>${esc(i.place)}</b></div>`:''}
-        ${i.desc?`<div class="row">${esc(i.desc)}</div>`:''}
-        ${i.feat?`<div class="row">${ic('spark')} ${esc(i.feat)}</div>`:''}
-        ${linkList(i.links).map(u=>`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${ic('link')} ${esc(host(u))}</a>`).join('')}
+    return `<article class="item ${i.done?'bought':''}">
+      <div class="top">
+        <div class="img" style="${i.photo?`background-image:url(${i.photo})`:''}">${i.photo?'':ic(CICON[c])}</div>
+        <div class="head">
+          <div class="badge">${ic(CICON[c])}${c}${c==='기념품'?' / '+esc(subOf(i)):''}</div>
+          ${i.cname?`<h2 class="cn" lang="zh">${esc(i.cname)}</h2>`:''}
+          <h3 class="${i.cname?'kr':'cn'}">${esc(i.name)}</h3>
+          ${i.price?`<div class="price">${esc(i.price)}</div>`:''}
+        </div>
+        ${i.done?`<div class="seal">${doneWord(c)}</div>`:''}
       </div>
+      ${addr?`<div class="addr"><div class="at" lang="zh">${ic('pin')}<span>${esc(addr)}</span></div>
+        <div class="maps">
+          <a href="https://www.google.com/maps/search/?api=1&query=${enc(addr)}" target="_blank" rel="noopener noreferrer">구글 지도</a>
+          <a href="https://ditu.amap.com/search?query=${enc(addr)}" target="_blank" rel="noopener noreferrer">가오더</a>
+          <a href="https://map.baidu.com/search/${enc(addr)}" target="_blank" rel="noopener noreferrer">바이두</a>
+          <button type="button" data-copy="${i.id}">${ic('copy')}<span>복사</span></button>
+        </div></div>`:''}
+      ${i.place?`<p class="row">${ic('pin')}<b>${esc(i.place)}</b></p>`:''}
+      ${i.desc?`<p class="row">${esc(i.desc)}</p>`:''}
+      ${i.feat?`<p class="row">${ic('spark')}${esc(i.feat)}</p>`:''}
+      ${linkList(i.links).map(u=>`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${ic('link')}${esc(host(u))}</a>`).join('')}
       <div class="acts">
-        <button class="small buy" data-toggle="${i.id}">${i.done?doneWord(c)+' 취소':doneWord(c)+' 완료'}</button>
-        <button class="small ghost" data-edit="${i.id}">수정</button>
-        <button class="small ghost" data-del="${i.id}">삭제</button>
-      </div></div>`}).join(''):'<div class="empty">항목이 없어요. 오른쪽 아래 + 버튼으로 추가하세요.</div>';
+        <button class="buy" data-toggle="${i.id}">${i.done?doneWord(c)+' 취소':doneWord(c)+' 완료'}</button>
+        <button class="txt" data-edit="${i.id}">수정</button>
+        <button class="txt" data-del="${i.id}">삭제</button>
+      </div></article>`}).join(''):'<div class="empty">비어 있어요. 오른쪽 아래 + 버튼으로 첫 항목을 추가하세요.</div>';
 }
 function addSub(){
   const v=$('newsub').value.trim();
@@ -216,7 +243,7 @@ document.addEventListener('click',e=>{
   else if(D.toggle){const i=items.find(x=>x.id===D.toggle);i.done=!i.done;save();render()}
   else if(D.edit)openDlg(items.find(x=>x.id===D.edit));
   else if(D.del){if(confirm('삭제할까요?')){items=items.filter(x=>x.id!==D.del);save();render()}}
-  else if(D.copy){const i=items.find(x=>x.id===D.copy);navigator.clipboard?.writeText(i.addr);t.lastChild.textContent='복사됨';setTimeout(render,900)}
+  else if(D.copy){const i=items.find(x=>x.id===D.copy);navigator.clipboard?.writeText(i.addr);t.querySelector('span').textContent='복사됨';setTimeout(render,900)}
 });
 
 function syncDlg(){
