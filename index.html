@@ -32,6 +32,10 @@ button.small{padding:5px 10px;font-size:12px}
 .card.bought .acts .buy{background:#999}
 .lnk{font-size:13px;color:#1a73e8;text-decoration:none;word-break:break-all}
 .lnk:hover{text-decoration:underline}
+.tabs{display:flex;gap:8px;padding:12px 16px 0;max-width:1000px;margin:auto;overflow-x:auto}
+.tab{background:#eee;color:var(--ink);white-space:nowrap}
+.tab.on{background:var(--red);color:#fff}
+.badge{font-size:12px;color:var(--red)}
 .empty{text-align:center;color:var(--mute);padding:50px 16px;grid-column:1/-1}
 .fab{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;font-size:28px;padding:0;box-shadow:0 3px 10px #0004}
 dialog{border:0;border-radius:14px;padding:18px;width:min(460px,94vw);max-height:92vh}
@@ -47,6 +51,7 @@ dialog input,dialog textarea{width:100%;padding:8px;border:1px solid #ddd;border
   <h1>🇨🇳 중국 여행 쇼핑 리스트</h1>
   <div class="stats" id="stats"></div>
 </header>
+<div class="tabs" id="tabs"></div>
 <div class="bar">
   <input id="q" placeholder="검색 (이름, 장소, 특징...)">
   <select id="filter">
@@ -67,6 +72,10 @@ dialog input,dialog textarea{width:100%;padding:8px;border:1px solid #ddd;border
     <label>사진</label>
     <input type="file" id="photo" accept="image/*">
     <div class="preview" id="prev"></div>
+    <label>종류</label>
+    <select id="cat" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px;font:inherit">
+      <option>음식</option><option>기념품</option><option>관광지</option>
+    </select>
     <label>이름 *</label><input id="name" required>
     <label>내용 (설명)</label><textarea id="desc" rows="2"></textarea>
     <label>특징</label><textarea id="feat" rows="2"></textarea>
@@ -84,21 +93,26 @@ dialog input,dialog textarea{width:100%;padding:8px;border:1px solid #ddd;border
 <script>
 const KEY='china-trip-shopping';
 let items=JSON.parse(localStorage.getItem(KEY)||'[]');
+const CATS=['음식','기념품','관광지'],ICON={'음식':'🍜','기념품':'🎁','관광지':'🏯'};
+let curCat='전체';
 let editId=null, photoData='';
 const $=id=>document.getElementById(id);
 const save=()=>localStorage.setItem(KEY,JSON.stringify(items));
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+const catOf=i=>CATS.includes(i.cat)?i.cat:'기념품';
 function render(){
   const q=$('q').value.trim().toLowerCase(), f=$('filter').value;
-  const list=items.filter(i=>(f==='all'||(f==='done')===i.done)&&
+  const list=items.filter(i=>(curCat==='전체'||catOf(i)===curCat)&&(f==='all'||(f==='done')===i.done)&&
     (!q||[i.name,i.desc,i.feat,i.price,i.place,i.links].join(' ').toLowerCase().includes(q)));
+  $('tabs').innerHTML=['전체',...CATS].map(c=>`<button class="tab ${c===curCat?'on':''}" onclick="curCat='${c}';render()">${ICON[c]||''} ${c} ${c==='전체'?items.length:items.filter(i=>catOf(i)===c).length}</button>`).join('');
   const d=items.filter(i=>i.done).length;
   $('stats').textContent=`전체 ${items.length}개 · 구매 완료 ${d}개 · 남은 것 ${items.length-d}개`;
   $('grid').innerHTML=list.length?list.map(i=>`
     <div class="card ${i.done?'bought':''}">
       <div class="img" style="${i.photo?`background-image:url(${i.photo})`:''}">${i.photo?'':'🛍️'}</div>
       <div class="body">
+        <div class="badge">${ICON[catOf(i)]} ${catOf(i)}</div>
         <h3>${i.done?'✅ ':''}${esc(i.name)}</h3>
         ${i.price?`<div class="price">${esc(i.price)}</div>`:''}
         ${i.place?`<div class="row">📍 <b>${esc(i.place)}</b></div>`:''}
@@ -120,7 +134,7 @@ function del(id){if(confirm('삭제할까요?')){items=items.filter(x=>x.id!==id
 function openDlg(i){
   editId=i?i.id:null;photoData=i?i.photo:'';
   $('dtitle').textContent=i?'물건 수정':'물건 추가';
-  $('name').value=i?.name||'';$('desc').value=i?.desc||'';$('feat').value=i?.feat||'';
+  $('cat').value=i?catOf(i):(CATS.includes(curCat)?curCat:'음식');$('name').value=i?.name||'';$('desc').value=i?.desc||'';$('feat').value=i?.feat||'';
   $('price').value=i?.price||'';$('place').value=i?.place||'';$('links').value=i?.links||'';$('done').checked=!!i?.done;
   $('photo').value='';setPrev();$('dlg').showModal();
 }
@@ -140,7 +154,7 @@ $('photo').onchange=e=>{
   r.readAsDataURL(file);
 };
 $('form').onsubmit=()=>{
-  const o={name:$('name').value.trim(),desc:$('desc').value,feat:$('feat').value,price:$('price').value,
+  const o={cat:$('cat').value,name:$('name').value.trim(),desc:$('desc').value,feat:$('feat').value,price:$('price').value,
     place:$('place').value,links:$('links').value,done:$('done').checked,photo:photoData};
   if(editId){Object.assign(items.find(x=>x.id===editId),o)}
   else items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...o});
