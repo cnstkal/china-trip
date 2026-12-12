@@ -30,6 +30,8 @@ button.small{padding:5px 10px;font-size:12px}
 .acts{display:flex;gap:6px;padding:0 12px 12px}
 .acts .buy{flex:1;background:var(--ok)}
 .card.bought .acts .buy{background:#999}
+.lnk{font-size:13px;color:#1a73e8;text-decoration:none;word-break:break-all}
+.lnk:hover{text-decoration:underline}
 .empty{text-align:center;color:var(--mute);padding:50px 16px;grid-column:1/-1}
 .fab{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;font-size:28px;padding:0;box-shadow:0 3px 10px #0004}
 dialog{border:0;border-radius:14px;padding:18px;width:min(460px,94vw);max-height:92vh}
@@ -70,6 +72,7 @@ dialog input,dialog textarea{width:100%;padding:8px;border:1px solid #ddd;border
     <label>특징</label><textarea id="feat" rows="2"></textarea>
     <label>가격 (예: 50元)</label><input id="price">
     <label>장소 (어디서 살지)</label><input id="place">
+    <label>링크 (인스타, 블로그 등 / 여러 개는 줄바꿈)</label><textarea id="links" rows="2" placeholder="https://www.instagram.com/..."></textarea>
     <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="done" style="width:auto"> 구매 완료</label>
     <div class="dlgacts">
       <button type="button" class="ghost" id="cancel">취소</button>
@@ -89,7 +92,7 @@ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function render(){
   const q=$('q').value.trim().toLowerCase(), f=$('filter').value;
   const list=items.filter(i=>(f==='all'||(f==='done')===i.done)&&
-    (!q||[i.name,i.desc,i.feat,i.price,i.place].join(' ').toLowerCase().includes(q)));
+    (!q||[i.name,i.desc,i.feat,i.price,i.place,i.links].join(' ').toLowerCase().includes(q)));
   const d=items.filter(i=>i.done).length;
   $('stats').textContent=`전체 ${items.length}개 · 구매 완료 ${d}개 · 남은 것 ${items.length-d}개`;
   $('grid').innerHTML=list.length?list.map(i=>`
@@ -101,6 +104,7 @@ function render(){
         ${i.place?`<div class="row">📍 <b>${esc(i.place)}</b></div>`:''}
         ${i.desc?`<div class="row">${esc(i.desc)}</div>`:''}
         ${i.feat?`<div class="row">✨ ${esc(i.feat)}</div>`:''}
+        ${linkList(i.links).map(u=>`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(host(u))}</a>`).join('')}
       </div>
       <div class="acts">
         <button class="small buy" onclick="toggle('${i.id}')">${i.done?'구매 취소':'구매 완료'}</button>
@@ -109,13 +113,15 @@ function render(){
       </div>
     </div>`).join(''):'<div class="empty">항목이 없어요. 오른쪽 아래 + 버튼으로 추가하세요.</div>';
 }
+function linkList(t){return String(t||'').split(/\s+/).filter(Boolean).map(u=>/^https?:\/\//i.test(u)?u:'https://'+u)}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}}
 function toggle(id){const i=items.find(x=>x.id===id);i.done=!i.done;save();render()}
 function del(id){if(confirm('삭제할까요?')){items=items.filter(x=>x.id!==id);save();render()}}
 function openDlg(i){
   editId=i?i.id:null;photoData=i?i.photo:'';
   $('dtitle').textContent=i?'물건 수정':'물건 추가';
   $('name').value=i?.name||'';$('desc').value=i?.desc||'';$('feat').value=i?.feat||'';
-  $('price').value=i?.price||'';$('place').value=i?.place||'';$('done').checked=!!i?.done;
+  $('price').value=i?.price||'';$('place').value=i?.place||'';$('links').value=i?.links||'';$('done').checked=!!i?.done;
   $('photo').value='';setPrev();$('dlg').showModal();
 }
 function edit(id){openDlg(items.find(x=>x.id===id))}
@@ -135,7 +141,7 @@ $('photo').onchange=e=>{
 };
 $('form').onsubmit=()=>{
   const o={name:$('name').value.trim(),desc:$('desc').value,feat:$('feat').value,price:$('price').value,
-    place:$('place').value,done:$('done').checked,photo:photoData};
+    place:$('place').value,links:$('links').value,done:$('done').checked,photo:photoData};
   if(editId){Object.assign(items.find(x=>x.id===editId),o)}
   else items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...o});
   try{save()}catch(e){alert('저장 공간이 부족해요. 사진을 줄이거나 내보내기로 백업하세요.')}
